@@ -4,7 +4,8 @@ import {
   DECK, SUITS, RANKS, PRIZES, PRIZE_NAME, PRIZE_DESC, FULL_ROW,
   cardName, calledIndex, toArray, check, pokerCells,
 } from './rules.js';
-import { cardHtml, bigCardHtml, suitSvg } from './cards.js';
+import { cardHtml, bigCardHtml, backHtml, preloadCards } from './cards.js';
+preloadCards();
 import { createReferee, startRound, startGame, endGame, backToLobby, STAKE, CHECK_MS } from './referee.js';
 
 const $ = (s) => document.querySelector(s);
@@ -161,6 +162,8 @@ function enter(c) {
   joinedAt = now();
   lastSpoken = null;
   boardKey = null;
+  lastCardKey = '';
+  lastRecentKey = null;
   const onlineRef = r(`rooms/${c}/players/${me}/online`);
   unsubs.push(D.onValue(r('.info/connected'), (s) => {
     if (!s.val() || code !== c) return;
@@ -290,6 +293,8 @@ function hue(id) { let h = 0; for (const ch of id) h = (h * 31 + ch.charCodeAt(0
 let boardKey = null;
 let lastSpoken = null;
 let lastPendingKey = '';
+let lastCardKey = '';
+let lastRecentKey = null;
 
 function renderGame() {
   show('game');
@@ -305,10 +310,17 @@ function renderGame() {
 
   // última carta y recientes
   const last = called[called.length - 1];
-  $('#last').innerHTML = last ? bigCardHtml(last)
-    : `<div class="bigcard empty"><span>${R.status === 'playing' ? 'Barajando…' : ''}</span></div>`;
+  const lastKey = `${R.n}:${last || R.status}`;
+  if (lastKey !== lastCardKey) {
+    lastCardKey = lastKey;
+    $('#last').innerHTML = last ? bigCardHtml(last) : backHtml(R.status === 'playing' ? 'Barajando…' : '');
+  }
+  const recentKey = called.slice(-6).join();
+  if (recentKey !== lastRecentKey) {
+    lastRecentKey = recentKey;
+    $('#recent').innerHTML = called.slice(-6, -1).reverse().map((c) => cardHtml(c, 'mini')).join('');
+  }
   $('#count').textContent = called.length;
-  $('#recent').innerHTML = called.slice(-6, -1).reverse().map((c) => cardHtml(c, 'mini')).join('');
   $('#dealer').innerHTML = (R.dealer ? `Baraja y canta: <b>${esc(pname(R.dealer))}</b>${S.meta.paused ? ' · <b class="pa">en pausa</b>' : ''}` : '')
     + (S.meta.ending ? '<div class="lastr">🏁 Última jugada: sigue hasta cantar todos los premios</div>' : '');
 
@@ -461,13 +473,9 @@ function mesaSheet() {
       return `<button class="rival" data-act="steal" data-t="${id}">
         <div class="rn"><span class="av" style="--h:${hue(id)}">${esc(pname(id)[0]).toUpperCase()}</span>${esc(pname(id))}
           <span class="rc"><span class="coin"></span>${S.players?.[id]?.chips ?? 0}</span>${S.players?.[id]?.online === false ? '<em>desconectado</em>' : ''}</div>
-        <div class="mboard">${b.map((c, i) => `<span class="mc s-${c[0]} ${m[i] ? 'on' : ''} ${FULL_ROW.includes(i) ? 'fr' : ''}">${miniLabel(c)}</span>`).join('')}</div>
+        <div class="mboard">${b.map((c, i) => `<span class="mc ${m[i] ? 'on' : ''} ${FULL_ROW.includes(i) ? 'fr' : ''}">${cardHtml(c, 'mini')}</span>`).join('')}</div>
       </button>`;
     }).join('')}</div>`;
-}
-function miniLabel(c) {
-  const n = Number(c.slice(1));
-  return `${{ 10: 'S', 11: 'C', 12: 'R' }[n] || n}${suitSvg(c[0])}`;
 }
 
 // ---------- historial de cartas salidas ----------
@@ -568,6 +576,7 @@ function howtoSheet() {
         <li><b>¡Ojo con los despistados!</b> Si alguien completa un premio y no lo canta, en <b>👀 Mesa</b> puedes cantarlo por él y quedártelo. Eso sí: solo cuando ya haya puesto la ficha en esa carta o haya salido la siguiente.</li>
         <li>Cuando el anfitrión decide terminar se juega la <b>última jugada</b>: esa no acaba con el POKINO, sino cuando se han cantado los 6 premios.</li>
       </ul>
+      <p class="sub">Cartas: baraja «Naipes libres» (Wikimedia Commons, licencia libre).</p>
     </div>`;
 }
 

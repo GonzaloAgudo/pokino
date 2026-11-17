@@ -1,5 +1,5 @@
 // Service worker mínimo: red primero y copia en caché como respaldo (permite instalar la app).
-const CACHE = 'pokino-v1';
+const CACHE = 'pokino-v2';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', (e) => {

@@ -14,3 +14,7 @@ Web app (PWA instalable en Android e iOS) con Firebase Realtime Database + Hosti
 - `public/js/cards.js` — dibujo SVG de las cartas.
 
 El anfitrión da un «latido» cada 3 s; si se desconecta 8 s o deja de latir 12 s, otro jugador pasa a ser anfitrión.
+
+## Cartas
+Imágenes de la baraja libre «Naipes libres» (Wikimedia Commons). La imagen original está en
+`tools/src/baraja.webp` y `python tools/cut_cards.py` la recorta en `public/cards/`.
