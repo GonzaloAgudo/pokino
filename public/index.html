@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c3326">
+  <title>Pokino</title>
+  <meta name="description" content="El Pokino de toda la vida, online con tus amigos: baraja española, cartones y seis vasos de premios.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Pokino">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Inicio -->
+  <section id="home" class="screen on">
+    <div class="home-in">
+      <div class="logo"><span>POKINO</span><small>con los amigos, desde casa</small></div>
+      <div class="fan" id="fan" aria-hidden="true"></div>
+      <label class="field">
+        <span>Tu nombre</span>
+        <input id="name" maxlength="14" autocomplete="nickname" placeholder="Cómo te llaman en la mesa">
+      </label>
+      <button id="create" class="btn gold big">Crear sala</button>
+      <div class="or"><span>o únete con un código</span></div>
+      <div class="joinrow">
+        <input id="code" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ABCD">
+        <button id="join" class="btn">Unirme</button>
+      </div>
+      <button class="link" data-act="howto">¿Cómo se juega?</button>
+    </div>
+  </section>
+
+  <!-- Sala de espera -->
+  <section id="lobby" class="screen">
+    <div class="lobby-in">
+      <div class="lhead">
+        <span class="lbl">Código de la sala</span>
+        <div class="bigcode" id="lcode">····</div>
+        <button id="share" class="btn small">Invitar amigos</button>
+      </div>
+      <div class="panel">
+        <h3>Jugadores <span id="lcount"></span></h3>
+        <ul id="lplayers" class="plist"></ul>
+      </div>
+      <div class="panel" id="settings">
+        <h3>Partida</h3>
+        <label class="row">Fichas iniciales
+          <select id="schips"><option value="50">50</option><option value="100">100</option><option value="200">200</option><option value="500">500</option></select>
+        </label>
+        <label class="row">Velocidad del cante
+          <select id="sspeed"><option value="8000">Tranquila (8 s)</option><option value="5500">Normal (5,5 s)</option><option value="3500">Rápida (3,5 s)</option></select>
+        </label>
+        <p class="hint">Cada jugada cuesta 6 fichas: una en cada vaso.</p>
+      </div>
+      <p class="wait" id="lwait"></p>
+      <button id="start" class="btn gold big">Empezar partida</button>
+      <button class="link" data-act="howto">¿Cómo se juega?</button>
+      <button class="link dim" data-act="leave">Salir de la sala</button>
+    </div>
+  </section>
+
+  <!-- Partida -->
+  <section id="game" class="screen">
+    <header class="topbar">
+      <button class="chip" data-act="menu" aria-label="Menú">☰</button>
+      <div class="tb-mid"><span id="gcode"></span><span id="gnround"></span></div>
+      <div class="mychips" id="mychips"></div>
+    </header>
+    <div class="tablehead">
+      <div id="last" class="last"></div>
+      <div class="side">
+        <div class="count"><b id="count">0</b><span>/40</span></div>
+        <div id="recent" class="recent"></div>
+        <div id="dealer" class="dealer"></div>
+      </div>
+    </div>
+    <div id="pots" class="pots"></div>
+    <div id="boardwrap" class="boardwrap"></div>
+    <div class="actions">
+      <button class="btn ghost" data-act="mesa">👀 Mesa</button>
+      <button class="btn sing" id="sing" data-act="sing">¡CANTAR!</button>
+      <button class="btn ghost" data-act="hist">🃏 Salidas</button>
+    </div>
+    <div id="banner" class="banner"></div>
+    <div id="over" class="over"></div>
+  </section>
+
+  <!-- Final -->
+  <section id="final" class="screen"><div id="finalin" class="final-in"></div></section>
+
+  <div id="sheet" class="sheet"><div class="sheet-bg" data-act="close"></div><div class="sheet-body" id="sheetbody"></div></div>
+  <div id="toasts" class="toasts"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

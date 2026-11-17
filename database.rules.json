@@ -1,0 +1,16 @@
+{
+  "rules": {
+    "rooms": {
+      ".read": true,
+      ".indexOn": ["meta/created"],
+      "$code": {
+        ".write": "$code.matches(/^[A-Z]{4}$/)",
+        "players": {
+          "$pid": {
+            "name": { ".validate": "newData.isString() && newData.val().length <= 14" }
+          }
+        }
+      }
+    }
+  }
+}
